@@ -1,0 +1,12 @@
+node_modules/
+.env
+*.png
+*.json
+_resp_*
+.vscode/
+hugo.toml
+layouts/
+static/
+public/
+resources/
+.hugo_build.lock

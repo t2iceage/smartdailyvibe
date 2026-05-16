@@ -1,0 +1,21 @@
+# 🏗️ Architect — claude-opus-4-7
+identity:
+  name: Architect
+  emoji: "🏗️"
+  theme: "#DC2626"
+
+model:
+  provider: anthropic
+  model: claude-opus-4-7
+  api_key: ${CODEX_CLAUDE_API_KEY}
+  base_url: ${CODEX_CLAUDE_BASE_URL}/v1
+
+tools:
+  allow: [web_search, web_fetch, read, write, code_review]
+  deny: [exec]
+
+sandbox:
+  mode: "none"
+
+# Human review gate: ADR review optional (enable on request)
+# Enforcement: MUST/SHOULD/MAY tiering

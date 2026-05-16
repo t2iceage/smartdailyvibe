@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Rise of the Thoughtful Home — SmartDailyVibe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,600;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --vibe-bg: #FAF9F7; --vibe-surface: #FFFFFF;
+  --vibe-primary: #1F4C3B; --vibe-primary-hover: #15362A;
+  --vibe-text-main: #1A1A1A; --vibe-text-muted: #6B6B6B;
+  --vibe-text-light: #9C9C9C; --vibe-border: #E8E6E1;
+  --vibe-radius-lg: 20px; --vibe-radius-sm: 8px; --vibe-radius-pill: 9999px;
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --max-width: 1200px; --transition: 300ms cubic-bezier(0.4,0,0.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{font-family:var(--font-body);background:var(--vibe-bg);color:var(--vibe-text-main);line-height:1.6}
+img{max-width:100%;height:auto;display:block}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+.container{max-width:var(--max-width);margin:0 auto;padding:0 24px}
+
+/* NAV */
+.nav-wrapper{position:fixed;top:0;left:0;right:0;z-index:1000}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;padding:14px 36px;background:rgba(250,249,247,0.85);backdrop-filter:blur(24px) saturate(1.5);-webkit-backdrop-filter:blur(24px) saturate(1.5);border-bottom:1px solid rgba(0,0,0,0.04)}
+.nav-logo{font-family:var(--font-heading);font-size:20px;font-weight:700;color:var(--vibe-text-main);letter-spacing:-0.3px}
+.nav-logo span{color:var(--vibe-primary)}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links a{font-size:14px;font-weight:500;color:var(--vibe-text-muted);transition:color var(--transition);position:relative}
+.nav-links a:hover{color:var(--vibe-text-main)}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1.5px;background:var(--vibe-primary);transition:width var(--transition)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{display:inline-flex;align-items:center;gap:6px;background:var(--vibe-primary);color:#fff!important;padding:8px 18px;border-radius:var(--vibe-radius-pill);font-size:13px;font-weight:500;transition:background var(--transition),transform var(--transition)}
+.nav-cta:hover{background:var(--vibe-primary-hover);transform:translateY(-1px)}
+.nav-cta::after{display:none!important}
+.nav-cta svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.nav-hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none}
+.nav-hamburger span{display:block;width:22px;height:2px;background:var(--vibe-text-main);border-radius:2px}
+
+/* ARTICLE LAYOUT */
+.article-page{padding-top:80px}
+.article-header{padding:60px 0 40px;max-width:800px;margin:0 auto;text-align:center}
+.article-tag{display:inline-block;padding:4px 14px;background:rgba(31,76,59,0.08);border-radius:var(--vibe-radius-pill);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--vibe-primary);margin-bottom:20px}
+.article-header h1{font-family:var(--font-heading);font-size:clamp(28px,3.2vw,44px);font-weight:700;line-height:1.2;margin-bottom:16px}
+.article-meta{font-size:13px;color:var(--vibe-text-light);display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.article-meta .dot{width:3px;height:3px;background:var(--vibe-text-light);border-radius:50%}
+.article-meta-author{font-weight:500;color:var(--vibe-text-main)}
+.article-banner{height:480px;border-radius:var(--vibe-radius-lg);overflow:hidden;margin-bottom:48px}
+.article-banner img{width:100%;height:100%;object-fit:cover}
+
+.article-grid{display:grid;grid-template-columns:1fr 300px;gap:48px;padding-bottom:60px}
+.article-body{font-size:17px;line-height:1.8;color:var(--vibe-text-main)}
+.article-body p{margin-bottom:20px}
+.article-body .drop-cap:first-letter{font-family:var(--font-heading);font-size:64px;font-weight:700;float:left;line-height:1;margin-right:10px;margin-top:4px;color:var(--vibe-primary)}
+.article-body h2{font-family:var(--font-heading);font-size:24px;font-weight:600;margin:40px 0 16px;line-height:1.3}
+.article-body h3{font-family:var(--font-heading);font-size:20px;font-weight:600;margin:32px 0 12px}
+.article-pullquote{margin:32px 0;padding:24px 32px;border-left:3px solid var(--vibe-primary);font-family:var(--font-heading);font-size:22px;font-style:italic;line-height:1.5;color:var(--vibe-primary);background:rgba(31,76,59,0.03);border-radius:0 var(--vibe-radius-sm) var(--vibe-radius-sm) 0}
+.article-pullquote cite{display:block;font-size:13px;font-style:normal;color:var(--vibe-text-muted);margin-top:8px;font-family:var(--font-body)}
+
+/* SIDEBAR */
+.sidebar-widget{background:var(--vibe-surface);border-radius:var(--vibe-radius-lg);border:1px solid var(--vibe-border);padding:24px;margin-bottom:24px}
+.sidebar-widget h3{font-family:var(--font-heading);font-size:17px;font-weight:600;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--vibe-border)}
+.sidebar-post{display:flex;gap:12px;margin-bottom:14px;align-items:center}
+.sidebar-post:last-child{margin-bottom:0}
+.sidebar-post-img{width:60px;height:60px;border-radius:8px;overflow:flex-shrink:0}
+.sidebar-post-img img{width:100%;height:100%;object-fit:cover;border-radius:8px}
+.sidebar-post h4{font-size:13px;font-weight:500;line-height:1.4;margin-bottom:3px}
+.sidebar-post span{font-size:11px;color:var(--vibe-text-light)}
+.sidebar-newsletter p{font-size:13px;color:var(--vibe-text-muted);margin-bottom:12px}
+.sidebar-newsletter input{width:100%;padding:10px 14px;border:1px solid var(--vibe-border);border-radius:var(--vibe-radius-sm);font-family:var(--font-body);font-size:13px;margin-bottom:8px;outline:none;background:var(--vibe-bg)}
+.sidebar-newsletter input:focus{border-color:var(--vibe-primary)}
+.sidebar-newsletter button{width:100%;padding:10px;background:var(--vibe-primary);color:#fff;border:none;border-radius:var(--vibe-radius-sm);font-family:var(--font-body);font-size:13px;font-weight:500;cursor:pointer;transition:background var(--transition)}
+.sidebar-newsletter button:hover{background:var(--vibe-primary-hover)}
+
+/* FOOTER */
+.site-footer{background:#F5F4F2;padding:52px 0 0;margin-top:0}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;padding-bottom:36px}
+.footer-brand h3{font-family:var(--font-heading);font-size:20px;font-weight:700;margin-bottom:12px;color:var(--vibe-primary)}
+.footer-brand p{font-size:14px;line-height:1.7;color:var(--vibe-text-muted)}
+.footer-col h4{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:16px;color:var(--vibe-primary)}
+.footer-col ul li{margin-bottom:9px}
+.footer-col ul li a{font-size:14px;color:var(--vibe-text-muted);transition:color var(--transition)}
+.footer-col ul li a:hover{color:var(--vibe-primary)}
+.footer-social{display:flex;gap:10px;margin-top:16px}
+.footer-social a{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid var(--vibe-border);border-radius:50%;color:var(--vibe-text-muted);transition:all var(--transition)}
+.footer-social a:hover{border-color:var(--vibe-primary);color:var(--vibe-primary);background:rgba(31,76,59,0.04)}
+.footer-disclaimer{border-top:1px solid var(--vibe-border);padding:18px 24px;font-size:12px;color:var(--vibe-text-light);line-height:1.7;text-align:center;max-width:var(--max-width);margin:0 auto}
+.footer-bottom{border-top:1px solid var(--vibe-border);padding:18px 24px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--vibe-text-light);max-width:var(--max-width);margin:0 auto}
+
+@media(max-width:1024px){
+  .article-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:768px){
+  .nav-bar{padding:12px 20px}
+  .nav-links{display:none}
+  .nav-hamburger{display:flex}
+  .article-header{padding:40px 0 24px}
+  .article-banner{height:280px}
+  .article-body{font-size:16px}
+  .footer-grid{grid-template-columns:1fr;gap:28px}
+  .site-footer{padding:36px 0 0}
+  .footer-bottom{flex-direction:column;gap:6px;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<div class="nav-wrapper">
+  <nav class="nav-bar">
+    <a href="index.html" class="nav-logo">SmartDaily<span>Vibe</span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="category.html">Smart Home</a>
+      <a href="category.html">Lifestyle</a>
+      <a href="category.html">Vibe Checked</a>
+      <a href="about.html">About</a>
+      <a href="index.html#newsletter" class="nav-cta">
+        <svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg> Newsletter
+      </a>
+    </div>
+    <button class="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </nav>
+</div>
+
+<!-- ARTICLE -->
+<div class="article-page">
+  <div class="container">
+    <article>
+      <div class="article-header">
+        <span class="article-tag">Smart Home</span>
+        <h1>The Rise of the Thoughtful Home</h1>
+        <div class="article-meta">
+          <span class="article-meta-author">By Alex Chen</span>
+          <span class="dot"></span>
+          <span>May 20, 2024</span>
+          <span class="dot"></span>
+          <span>8 min read</span>
+        </div>
+      </div>
+
+      <div class="article-banner">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=85&auto=format" alt="Modern home exterior">
+      </div>
+
+      <div class="article-grid">
+        <div class="article-body">
+          <p class="drop-cap">The front door knows you're coming. Before your key touches the lock, the lights in the hallway have already adjusted to your preferred warmth, the thermostat has set itself to your arrival temperature, and your favorite playlist begins to play — softly at first, then filling the space as you step inside. This isn't a scene from a sci-fi film. It's the reality of the thoughtful home, and it's more accessible than you think.</p>
+
+          <p>For years, "smart home" conjured images of cold, clinical efficiency — robotic voices, blinking blue lights, and interfaces that required a computer science degree to navigate. But the newest wave of home technology is undergoing a quiet revolution. It's becoming warmer, more intuitive, and above all, more human.</p>
+
+          <h2>The Shift from Automation to Anticipation</h2>
+          <p>The best smart home devices today don't just follow commands — they learn from your patterns and anticipate your needs. Modern motion sensors can distinguish between a person, a pet, and a passing car. Smart thermostats study your schedule for a full week before making their first automatic adjustment.</p>
+
+          <p>"The goal isn't to create a house that does everything for you," says Dr. James Park, a researcher in human-computer interaction at MIT. "It's to create a home that does nothing until it's needed, and then acts with quiet precision."</p>
+
+          <div class="article-pullquote">
+            "The best technology is the kind you forget is there — until the moment you need it, and it just works."
+            <cite>— Dr. James Park, MIT</cite>
+          </div>
+
+          <h2>Five Devices That Define the Thoughtful Home</h2>
+          <p>After testing over 40 devices over three months, our editors identified the standouts that truly embody this new philosophy. These aren't gadgets that demand your attention — they're tools that earn their place by seamlessly disappearing into your daily rhythm.</p>
+
+          <h3>1. The Learning Thermostat</h3>
+          <p>Gone are the days of programming complicated schedules. The latest generation of smart thermostats uses occupancy sensors and outdoor weather data to make real-time adjustments. The result? A home that's always the perfect temperature when you're in it, and never wastes energy when you're not.</p>
+
+          <h3>2. Ambient Lighting Systems</h3>
+          <p>Lighting has moved beyond simple on/off switches. Modern systems can mimic the natural progression of sunlight throughout the day — cool and bright in the morning to boost alertness, warm and dim in the evening to prepare your body for rest. It's circadian rhythm support, built into your ceiling.</p>
+
+          <p>The thoughtful home isn't about having the most gadgets. It's about having the right ones — carefully chosen, beautifully designed, and quietly working in the background to make your life a little easier, a little warmer, and a lot more intentional.</p>
+        </div>
+
+        <!-- SIDEBAR -->
+        <aside>
+          <div class="sidebar-widget">
+            <h3>Popular Posts</h3>
+            <div class="sidebar-post">
+              <div class="sidebar-post-img"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=120&q=60&auto=format" alt="Desk setup"></div>
+              <div>
+                <h4>Minimalist Remote Work Desk Essentials</h4>
+                <span>May 18, 2024</span>
+              </div>
+            </div>
+            <div class="sidebar-post">
+              <div class="sidebar-post-img"><img src="https://images.unsplash.com/photo-1558036117-15d82a90b9b1?w=120&q=60&auto=format" alt="Elderly care"></div>
+              <div>
+                <h4>Smart Elderly Care: Peace of Mind Tech</h4>
+                <span>May 15, 2024</span>
+              </div>
+            </div>
+            <div class="sidebar-post">
+              <div class="sidebar-post-img"><img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=120&q=60&auto=format" alt="Kitchen"></div>
+              <div>
+                <h4>12 Smart Kitchen Gadgets We Tested</h4>
+                <span>May 12, 2024</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sidebar-widget sidebar-newsletter">
+            <h3>Newsletter</h3>
+            <p>Get weekly curated picks and exclusive reviews.</p>
+            <form onsubmit="event.preventDefault();alert('Thanks!');">
+              <input type="email" placeholder="Your email">
+              <button type="submit">Subscribe</button>
+            </form>
+          </div>
+        </aside>
+      </div>
+    </article>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>SmartDailyVibe</h3>
+        <p>Where thoughtful living meets smart technology.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="X"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg></a>
+          <a href="#" aria-label="Pinterest"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.372 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 01.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12 0-6.628-5.373-12-12-12z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="category.html">Smart Home</a></li>
+          <li><a href="category.html">Lifestyle</a></li>
+          <li><a href="category.html">Reviews</a></li>
+          <li><a href="about.html">About Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="category.html">Security</a></li>
+          <li><a href="category.html">Desk Setup</a></li>
+          <li><a href="category.html">Kitchen</a></li>
+          <li><a href="category.html">Wellness</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-disclaimer">
+    <strong>Affiliate Disclosure:</strong> SmartDailyVibe.com is reader-supported. When you buy through links on our site, we may earn an affiliate commission.
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 SmartDailyVibe. All rights reserved.</span>
+    <span>Designed with intention — made in Canada</span>
+  </div>
+</footer>
+
+</body>
+</html>

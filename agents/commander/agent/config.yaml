@@ -1,0 +1,21 @@
+# 👑 CEO/Commander — Kimi K2.6 (fallback: GLM-5-Turbo)
+identity:
+  name: Commander
+  emoji: "👑"
+  theme: "#2563EB"
+
+model:
+  provider: zhipu
+  model: glm-5-turbo
+  api_key: ${ZHIPU_API_KEY}
+  base_url: https://open.bigmodel.cn/api/paas/v4
+
+tools:
+  allow: [message, sessions_spawn, sessions_send, web_search, web_fetch, read, write, memory]
+  deny: [exec, browser]
+
+sandbox:
+  mode: "none"
+
+routing:
+  default: true

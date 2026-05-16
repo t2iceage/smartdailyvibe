@@ -1,0 +1,21 @@
+# 🧪 QA/DevOps Engineer — claude-sonnet-4-6
+identity:
+  name: "QA Engineer"
+  emoji: "🧪"
+  theme: "#65A30D"
+
+model:
+  provider: anthropic
+  model: claude-sonnet-4-6
+  api_key: ${CODEX_CLAUDE_API_KEY}
+  base_url: ${CODEX_CLAUDE_BASE_URL}/v1
+
+tools:
+  allow: [exec, read, write, git, web_fetch, browser_automation, browser_debug]
+  deny: [sudo, rm_rf]
+
+sandbox:
+  mode: "docker"
+  scope: "agent"
+
+# Human review gate: pre-deploy final confirmation (required)

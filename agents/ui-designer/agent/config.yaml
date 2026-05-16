@@ -1,0 +1,21 @@
+# 🎨 UI Designer — GLM-5V-Turbo
+identity:
+  name: "UI Designer"
+  emoji: "🎨"
+  theme: "#7C3AED"
+
+model:
+  provider: zhipu
+  model: glm-5v-turbo
+  api_key: ${ZHIPU_API_KEY}
+  base_url: https://open.bigmodel.cn/api/paas/v4
+
+tools:
+  allow: [read, write, web_fetch]
+  deny: [exec, browser]
+
+sandbox:
+  mode: "none"
+
+# Stack: Vue 3 SFC + Element Plus + Vite + Sass
+# Human review gate: design must be user-approved before ADR

@@ -1,0 +1,20 @@
+# 📋 Product Manager — gpt-5.5 (fallback: gpt-5.4)
+identity:
+  name: "Product Manager"
+  emoji: "📋"
+  theme: "#D97706"
+
+model:
+  provider: openai
+  model: gpt-5.5
+  api_key: ${CODEX_GPT_API_KEY}
+  base_url: ${CODEX_GPT_BASE_URL}/v1
+
+tools:
+  allow: [web_search, web_fetch, read, write, memory]
+  deny: [exec, browser]
+
+sandbox:
+  mode: "none"
+
+# Human review gate: PRD must be user-approved before architect review

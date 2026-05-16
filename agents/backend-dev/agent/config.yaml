@@ -1,0 +1,22 @@
+# 💻 Backend Developer — deepseek-coder (fallback: deepseek-chat)
+identity:
+  name: "Backend Developer"
+  emoji: "💻"
+  theme: "#0891B2"
+
+model:
+  provider: openai
+  model: deepseek-coder
+  api_key: ${DEEPSEEK_API_KEY}
+  base_url: https://api.deepseek.com/v1
+
+tools:
+  allow: [exec, read, write, edit, git, web_search, web_fetch]
+  deny: [sudo, rm_rf, raw_exec_on_host]
+
+sandbox:
+  mode: "docker"
+  scope: "agent"
+  runtime: "host_node_for_dev,infra_containers_for_db,sandbox_for_untrusted"
+
+# Enforcement: MUST/SHOULD/MAY tiering

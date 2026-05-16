@@ -1,0 +1,24 @@
+# ============================================================
+# OpenClaw AGENT Team — Routing Bindings
+# ============================================================
+
+# Deterministic routing: channel/account/peer → agent
+
+peer:
+  # Direct channel routing
+  "需求群": commander
+  "bug群": backend-dev
+  "设计群": ui-designer
+
+direct_message:
+  "*": commander
+
+cron:
+  "0 9 * * *": market-researcher         # Daily competitor scan
+  "0 2 * * *": gbrain-dream-cycle        # Nightly memory consolidation
+
+# Workflow sequence (via sessions_send):
+# commander → market-researcher → product-manager → architect(Feasibility) →
+# ui-designer → architect(ADR) → backend-dev → qa-engineer → commander(DeployGate)
+
+default_agent: commander

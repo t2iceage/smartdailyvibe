@@ -1,0 +1,18 @@
+# 🔍 Market Researcher — GLM-5.1 (fallback: GLM-5)
+identity:
+  name: Market Researcher
+  emoji: "🔍"
+  theme: "#059669"
+
+model:
+  provider: zhipu
+  model: glm-5.1
+  api_key: ${ZHIPU_API_KEY}
+  base_url: https://open.bigmodel.cn/api/paas/v4
+
+tools:
+  allow: [web_search, web_fetch, browser_automation, read, write, memory]
+  deny: [exec]
+
+sandbox:
+  mode: "none"
